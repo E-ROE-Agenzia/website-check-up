@@ -14,16 +14,18 @@ export function mountCheckUp(root, sampleHtml) {
   const output = root.querySelector("[data-check-output]");
   const results = root.querySelector("[data-check-results]");
   const summary = root.querySelector("[data-check-summary]");
-  let report;
+  const sampleButton = root.querySelector("[data-check-sample]");
+  const download = root.querySelector("[data-check-download]");
 
   function clearReport() {
-    report = undefined;
+    download.removeAttribute("href");
     output.hidden = true;
     message.textContent = "";
   }
 
   function run() {
     clearReport();
+    let report;
     try {
       report = auditHtml(input.value, locale);
     } catch (error) {
@@ -33,7 +35,8 @@ export function mountCheckUp(root, sampleHtml) {
     }
     const checked = report.checks.filter(({ status }) => status !== "not_applicable");
     const count = checked.filter(({ status }) => status === "pass").length;
-    summary.textContent = it ? `${count} controlli superati su ${checked.length}` : `${count} of ${checked.length} checks passed`;
+    const pattern = root.dataset.checkSummaryPattern ?? (it ? "{passed} su {total} controlli superati" : "{passed} of {total} checks passed");
+    summary.textContent = pattern.replace("{passed}", String(count)).replace("{total}", String(checked.length));
     const priority = new Set(report.priorities);
     const ordered = [...report.checks].sort((a, b) => Number(priority.has(b.id)) - Number(priority.has(a.id)));
     results.replaceChildren(...ordered.map((item) => {
@@ -53,6 +56,8 @@ export function mountCheckUp(root, sampleHtml) {
       }
       return row;
     }));
+    const json = JSON.stringify(report, null, 2) + "\n";
+    download.href = `data:application/json;charset=utf-8,${encodeURIComponent(json)}`;
     output.hidden = false;
     summary.focus();
   }
@@ -62,7 +67,7 @@ export function mountCheckUp(root, sampleHtml) {
     run();
   });
   input.addEventListener("input", clearReport);
-  root.querySelector("[data-check-sample]").addEventListener("click", () => {
+  sampleButton.addEventListener("click", () => {
     file.value = "";
     input.value = sampleHtml;
     run();
@@ -88,14 +93,6 @@ export function mountCheckUp(root, sampleHtml) {
     }
   });
 
-  root.querySelector("[data-check-download]").addEventListener("click", () => {
-    if (!report) return;
-    const blob = new Blob([JSON.stringify(report, null, 2) + "\n"], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "eroe-website-check-up.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
+  form.querySelector('button[type="submit"]').disabled = false;
+  sampleButton.disabled = false;
 }

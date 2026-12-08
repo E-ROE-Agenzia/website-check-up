@@ -1,6 +1,6 @@
 {
   "name": "eroe-website-check-up",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Seven reproducible checks for static website HTML",
   "license": "MIT",
   "type": "module",
