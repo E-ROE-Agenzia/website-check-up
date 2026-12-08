@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Check-up by E-ROE</title>
+  <style>
+    body{margin:0 auto;padding:1.5rem;max-width:55rem;background:#f0f6fb;color:#122235;font:1rem/1.5 system-ui,sans-serif}
+    section{background:white;border:1px solid #c8d9e8;border-radius:1rem;padding:1.2rem}
+    textarea{width:100%;box-sizing:border-box;display:block;padding:.7rem;border:1px solid #839db3;border-radius:.45rem}
+    label{display:block;font-weight:700;margin:.5rem 0} a{color:#00579f}
+    button{min-height:2.75rem;background:#00579f;color:white;border:0;border-radius:.45rem;padding:.5rem .85rem;margin:.5rem .15rem;font-weight:700}
+    [role=alert]{color:#a01828} [data-check-results]{padding-left:1.25rem}
+    [data-check-results] span{margin-left:.5rem;color:#00579f} [data-check-results] p{margin-top:0}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Website Check-up by E-ROE</h1>
+    <p>Check seven signals in HTML and download a report with what to fix first. The analysis runs in your browser.</p>
+    <section data-check-up="en">
+      <form>
+        <label for="html">Page HTML</label><textarea rows="9" id="html" spellcheck="false"></textarea>
+        <label for="file">Open an HTML file up to 256 KiB</label><input id="file" type="file" accept=".html,.htm,text/html">
+        <div><button type="submit">Check HTML</button><button type="button" data-check-sample>Try an example</button></div>
+        <p data-check-message role="alert"></p>
+      </form>
+      <div data-check-output hidden>
+        <h2 tabindex="-1" data-check-summary></h2>
+        <ul data-check-results></ul>
+        <button type="button" data-check-download>Download JSON</button>
+      </div>
+    </section>
+    <p><a href="https://www.e-roe.it/en/tools/technical-website-check-up/">E-ROE Website Check-up</a></p>
+  </main>
+  <script type="module" src="./bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "eroe-website-check-up",
+  "version": "1.0.0",
+  "description": "Seven reproducible checks for static website HTML",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "homepage": "https://www.e-roe.it/en/tools/technical-website-check-up/",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "eroe-website-check-up": "./bin/check-up.mjs",
+    "eroe-website-check-up-mcp": "./bin/mcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "esbuild demo/app.mjs --bundle --format=esm --loader:.html=text --outfile=demo/bundle.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "parse5": "7.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

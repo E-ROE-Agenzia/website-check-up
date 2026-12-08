@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "viewport",
+      "label": {
+        "it": "Viewport mobile",
+        "en": "Mobile viewport"
+      },
+      "action": {
+        "it": "Aggiungi in head un meta viewport con width=device-width.",
+        "en": "Add a viewport meta tag in head with width=device-width."
+      }
+    },
+    {
+      "id": "title",
+      "label": {
+        "it": "Title della pagina",
+        "en": "Page title"
+      },
+      "action": {
+        "it": "Inserisci un solo title descrittivo in head.",
+        "en": "Add one descriptive title in head."
+      }
+    },
+    {
+      "id": "canonical",
+      "label": {
+        "it": "URL canonico",
+        "en": "Canonical URL"
+      },
+      "action": {
+        "it": "Dichiara un solo link canonical con un URL assoluto HTTP o HTTPS in head.",
+        "en": "Declare one canonical link with an absolute HTTP or HTTPS URL in head."
+      }
+    },
+    {
+      "id": "h1",
+      "label": {
+        "it": "Titolo principale",
+        "en": "Main heading"
+      },
+      "action": {
+        "it": "Usa un solo H1 con testo visibile come titolo della pagina.",
+        "en": "Use one H1 with text as the main page heading."
+      }
+    },
+    {
+      "id": "lang",
+      "label": {
+        "it": "Lingua della pagina",
+        "en": "Page language"
+      },
+      "action": {
+        "it": "Dichiara la lingua del contenuto nell’attributo lang del tag html.",
+        "en": "Declare the content language in the html lang attribute."
+      }
+    },
+    {
+      "id": "image_alt",
+      "label": {
+        "it": "Attributi alt delle immagini",
+        "en": "Image alt attributes"
+      },
+      "action": {
+        "it": "Descrivi le immagini informative con alt. Usa alt vuoto per quelle decorative.",
+        "en": "Describe informative images with alt text. Use empty alt text for decorative images."
+      }
+    },
+    {
+      "id": "description",
+      "label": {
+        "it": "Meta description",
+        "en": "Meta description"
+      },
+      "action": {
+        "it": "Aggiungi una sola meta description che riassuma il contenuto della pagina.",
+        "en": "Add one meta description that summarizes the page."
+      }
+    }
+  ]
+}
